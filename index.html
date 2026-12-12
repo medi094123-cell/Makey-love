@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DAWN — LINKS</title>
+<meta name="description" content="DAWN · LINKS">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- 첫 화면 글꼴은 미리 받아 둬요 (휴대폰에서 첫 화면이 빨리 떠요) -->
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-7Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-4Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto-mono@5/files/roboto-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+/* =========================================================
+   DAWN — LINKS
+
+   · 모든 꾸밈은 #dawn-links 안에서만 적용돼요.
+     사이트 안 칸에 넣어도 사이트의 다른 부분(배경·스크롤 등)은 그대로예요.
+   · 크기는 이 블록이 들어간 칸에 맞춰 자동으로 잡혀요. (궤도가 잘리지 않게)
+   ========================================================= */
+
+/* ---------- 0. 폰트 ----------
+   한글 : Freesentation (티스토리 스킨과 같은 폰트)
+   숫자 : Roboto Mono (사선 0)                                   */
+@font-face { font-family: 'Freesentation'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-4Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Freesentation'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-5Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Freesentation'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-6SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Freesentation'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-7Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Freesentation'; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-8ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Dawn Mono'; src: url('https://cdn.jsdelivr.net/npm/@fontsource/roboto-mono@5/files/roboto-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Dawn Mono'; src: url('https://cdn.jsdelivr.net/npm/@fontsource/roboto-mono@5/files/roboto-mono-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* 이 파일을 단독 페이지로 열었을 때만 붙는 설정 (사이트 안에 넣으면 적용 안 돼요) */
+html.dl-page,
+html.dl-page body { height: 100%; margin: 0; padding: 0; background: #ffffff; overflow: hidden; overscroll-behavior: none; }
+html.dl-page #dawn-links { min-height: 0; }
+
+
+/* ---------- 1. 색 · 기본 ---------- */
+#dawn-links {
+    --dl-ink   : #111111;   /* 가장 진한 글자 · 선 */
+    --dl-text  : #2b2b2b;   /* 본문 */
+    --dl-num   : #3a3a3a;   /* 큰 숫자 */
+    --dl-sub   : #858585;   /* 설명 회색 */
+    --dl-muted : #a5a5a5;   /* 옅은 회색 */
+    --dl-hair  : #e8e8e8;   /* 목록 사이 옅은 선 */
+    --dl-soft  : #f4f4f4;
+    --dl-font  : 'Freesentation', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --dl-mono  : 'Dawn Mono', 'Roboto Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+    /* 아래 값들은 칸 크기에 맞춰 자동으로 바뀌어요 */
+    --dl-pad        : 28px;
+    --dl-num-size   : 80px;
+    --dl-title-size : 17px;
+    --dl-desc-size  : 14px;
+    --dl-hero-size  : 80px;
+
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    overflow: visible;
+    background: #ffffff;            /* 바탕 흰색 */
+    color: var(--dl-text);
+    font-family: var(--dl-font);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    isolation: isolate;
+}
+#dawn-links *,
+#dawn-links *::before,
+#dawn-links *::after { box-sizing: border-box; margin: 0; padding: 0; }
+#dawn-links a { color: inherit; text-decoration: none; }
+#dawn-links button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; box-shadow: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+#dawn-links ul { list-style: none; }
+#dawn-links em { font-style: normal; }
+#dawn-links ::selection { background: #111111; color: #ffffff; }
+#dawn-links :focus-visible { outline: 1.5px solid #111111; outline-offset: 3px; }
+
+
+/* ---------- 3. 궤도 ---------- */
+#dawn-links .dl-stage {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;                /* 사이트 칸 안 : 위아래로 밀면 페이지 스크롤, 옆으로 밀면 궤도가 돌아요 */
+    transition: opacity 0.45s ease, visibility 0s linear 0s;
+}
+html.dl-page #dawn-links .dl-stage { touch-action: none; }   /* 단독 페이지 : 위아래 · 옆 어느 쪽으로 밀어도 궤도가 돌아요 */
+
+/* 처음 켤 때 — 글꼴과 화면 크기가 자리 잡을 때까지 잠깐 숨겼다가 한 번에 나타나요 (깜빡임 방지) */
+#dawn-links:not(.dl-ready) .dl-stage { opacity: 0; visibility: hidden; animation: dl-boot-show 0.4s ease 4s forwards; }
+#dawn-links:not(.dl-ready) .dl-dial { animation: none; }
+@keyframes dl-boot-show { to { opacity: 1; visibility: visible; } }
+
+#dawn-links .dl-cosmos {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;                   /* 궤도가 칸 바깥으로 넘치지 않게 */
+    transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+#dawn-links .dl-orbits { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
+#dawn-links .dl-orbits circle,
+#dawn-links .dl-orbits path { vector-effect: non-scaling-stroke; }
+
+#dawn-links .dl-ring-main { fill: none; stroke: #8f8f8f; stroke-width: 1; }
+#dawn-links .dl-ring      { fill: none; stroke: #b4b4b4; stroke-width: 0.9; }
+#dawn-links .dl-arc       { fill: none; stroke: #a2a2a2; stroke-width: 1; }
+#dawn-links .dl-arc.dl-faint { stroke: #dcdcdc; }
+#dawn-links .dl-dots      { fill: none; stroke: #9c9c9c; stroke-width: 1.7; stroke-linecap: round; }
+#dawn-links .dl-ticks     { fill: none; stroke: #a8a8a8; stroke-width: 1; }
+#dawn-links .dl-halo      { fill: none; stroke: #2b2b2b; stroke-width: 1; }
+#dawn-links .dl-groove    { fill: none; stroke: #b0b0b0; stroke-width: 1; stroke-linecap: round; }
+#dawn-links .dl-groove.dl-faint { stroke: #9a9a9a; stroke-width: 1.5; }
+#dawn-links .dl-pl1       { fill: #2b2b2b; }
+#dawn-links .dl-pl2       { fill: #8c8c8c; }
+#dawn-links .dl-star      { fill: #a0a0a0; }
+#dawn-links .dl-sun       { fill: #111111; }
+#dawn-links .dl-sun-core  { fill: #ffffff; }
+#dawn-links .dl-sun-ring  { fill: none; stroke: #c4c4c4; stroke-width: 0.8; }
+#dawn-links .dl-ping      { fill: none; stroke: #9f9f9f; stroke-width: 1; }
+
+/* 늘 천천히 도는 궤도 — 모두 궤도 한가운데를 기준으로 돌아요 */
+/* 궤도가 도는 건 전부 스크립트가 해요 — SVG를 CSS 애니메이션으로 돌리면 아이폰(사파리)에서 화면이 깜빡거려요
+   도는 속도는 HTML의 style="--dur:120s; --delay:-20s" 그대로 고치면 돼요 (dl-ccw = 반대로 돌기) */
+@keyframes dl-fade-in  { from { opacity: 0; } }
+
+/* ---------- 사이트 전체에 반짝이는 별 (궤도 바깥) ---------- */
+#dawn-links-sky {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+#dawn-links-sky b { position: absolute; left: 0; top: 0; }       /* 별 자리 */
+#dawn-links-sky i {                                              /* 별 — 반짝 · 반짝 깜빡이다 사라져요 */
+    position: absolute;
+    display: block;
+    opacity: 0;
+    animation: dls-a 4s linear infinite;
+}
+#dawn-links-sky .dls-b { animation-name: dls-b; }
+#dawn-links-sky .dls-c { animation-name: dls-c; }
+#dawn-links-sky .dls-d { animation-name: dls-d; }
+#dawn-links-sky .dls-dust  { border-radius: 50%; background: #8a8a8a; }
+#dawn-links-sky .dls-spark { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10L2-2L10 0L2 2L0 10L-2 2L-10 0L-2-2Z' fill='%232b2b2b'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+@keyframes dls-a {
+    0%   { opacity: 0;    transform: translate(0px, 0px) scale(0.2) rotate(-30deg); }
+    12%  { opacity: 1;    transform: translate(0.96px, -0.84px) scale(1) rotate(0deg); }
+    24%  { opacity: 0.15; transform: translate(1.92px, -1.68px) scale(0.5) rotate(6deg); }
+    36%  { opacity: 1;    transform: translate(2.88px, -2.52px) scale(1.1) rotate(0deg); }
+    50%  { opacity: 0.25; transform: translate(4px, -3.5px) scale(0.55) rotate(-6deg); }
+    64%  { opacity: 1;    transform: translate(5.12px, -4.48px) scale(1) rotate(0deg); }
+    80%  { opacity: 0.45; transform: translate(6.4px, -5.6px) scale(0.7) rotate(10deg); }
+    100% { opacity: 0;    transform: translate(8px, -7px) scale(0.2) rotate(30deg); }
+}
+@keyframes dls-b {
+    0%   { opacity: 0;    transform: translate(0px, 0px) scale(0.2) rotate(-30deg); }
+    12%  { opacity: 1;    transform: translate(-0.96px, -0.72px) scale(1) rotate(0deg); }
+    24%  { opacity: 0.15; transform: translate(-1.92px, -1.44px) scale(0.5) rotate(6deg); }
+    36%  { opacity: 1;    transform: translate(-2.88px, -2.16px) scale(1.1) rotate(0deg); }
+    50%  { opacity: 0.25; transform: translate(-4px, -3px) scale(0.55) rotate(-6deg); }
+    64%  { opacity: 1;    transform: translate(-5.12px, -3.84px) scale(1) rotate(0deg); }
+    80%  { opacity: 0.45; transform: translate(-6.4px, -4.8px) scale(0.7) rotate(10deg); }
+    100% { opacity: 0;    transform: translate(-8px, -6px) scale(0.2) rotate(30deg); }
+}
+@keyframes dls-c {
+    0%   { opacity: 0;    transform: translate(0px, 0px) scale(0.2) rotate(-30deg); }
+    12%  { opacity: 1;    transform: translate(0.72px, 0.96px) scale(1) rotate(0deg); }
+    24%  { opacity: 0.15; transform: translate(1.44px, 1.92px) scale(0.5) rotate(6deg); }
+    36%  { opacity: 1;    transform: translate(2.16px, 2.88px) scale(1.1) rotate(0deg); }
+    50%  { opacity: 0.25; transform: translate(3px, 4px) scale(0.55) rotate(-6deg); }
+    64%  { opacity: 1;    transform: translate(3.84px, 5.12px) scale(1) rotate(0deg); }
+    80%  { opacity: 0.45; transform: translate(4.8px, 6.4px) scale(0.7) rotate(10deg); }
+    100% { opacity: 0;    transform: translate(6px, 8px) scale(0.2) rotate(30deg); }
+}
+@keyframes dls-d {
+    0%   { opacity: 0;    transform: translate(0px, 0px) scale(0.2) rotate(-30deg); }
+    12%  { opacity: 1;    transform: translate(-0.84px, 0.96px) scale(1) rotate(0deg); }
+    24%  { opacity: 0.15; transform: translate(-1.68px, 1.92px) scale(0.5) rotate(6deg); }
+    36%  { opacity: 1;    transform: translate(-2.52px, 2.88px) scale(1.1) rotate(0deg); }
+    50%  { opacity: 0.25; transform: translate(-3.5px, 4px) scale(0.55) rotate(-6deg); }
+    64%  { opacity: 1;    transform: translate(-4.48px, 5.12px) scale(1) rotate(0deg); }
+    80%  { opacity: 0.45; transform: translate(-5.6px, 6.4px) scale(0.7) rotate(10deg); }
+    100% { opacity: 0;    transform: translate(-7px, 8px) scale(0.2) rotate(30deg); }
+}
+
+
+/* ---------- 4. 카테고리 4개 (궤도 위 숫자) ---------- */
+#dawn-links .dl-dial {
+    position: absolute;
+    inset: 0;
+    animation: dl-fade-in 0.9s ease 0.15s both;
+}
+#dawn-links .dl-oi {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+    cursor: pointer;
+    outline: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+}
+#dawn-links .dl-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: #a8a8a8;
+}
+#dawn-links .dl-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+    transform-origin: 0 0;
+}
+#dawn-links .dl-num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--dl-mono);
+    font-size: var(--dl-num-size);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #d2d2d2;
+    transform-origin: 0 50%;
+}
+#dawn-links .dl-meta { position: absolute; left: 0; top: 0; }
+#dawn-links .dl-title {
+    display: block;
+    font-family: var(--dl-font);
+    font-size: var(--dl-title-size);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.05em;
+    color: #8e8e8e;
+    white-space: nowrap;
+    transform-origin: 0 0;
+}
+#dawn-links .dl-desc {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    padding-top: 5px;
+    font-family: var(--dl-font);
+    font-size: var(--dl-desc-size);
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    color: var(--dl-sub);
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    opacity: 0;
+}
+#dawn-links .dl-oi,
+#dawn-links .dl-oi *,
+#dawn-links .dl-orbits * { transition: none !important; }
+#dawn-links .dl-oi:focus-visible .dl-num { outline: 1.5px solid #111111; outline-offset: 6px; }
+
+
+/* ---------- 5. INFO 화면 ---------- */
+#dawn-links.dl-open .dl-stage {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s ease, visibility 0s linear 0.9s;
+}
+#dawn-links.dl-open .dl-cosmos { transform: rotate(-18deg) scale(1.1); }
+
+#dawn-links .dl-info {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    background: #ffffff;
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
+    transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.55s;
+}
+#dawn-links.dl-auto .dl-info { overflow: visible; }
+#dawn-links .dl-info.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0.18s, 0.18s, 0s;
+}
+
+#dawn-links .dl-itop {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--dl-pad) var(--dl-pad) 16px;
+    background: linear-gradient(#ffffff 72%, rgba(255, 255, 255, 0));
+}
+
+/* 사진 속 ✕ — 가는 두 줄 */
+#dawn-links .dl-x {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    margin: -9px -6px -9px 0;
+}
+#dawn-links .dl-x::before,
+#dawn-links .dl-x::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 34px;
+    height: 1.5px;
+    background: #2b2b2b;
+    transform: translate(-50%, -50%) rotate(45deg);
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#dawn-links .dl-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+#dawn-links .dl-x:hover::before { transform: translate(-50%, -50%) rotate(135deg); }
+#dawn-links .dl-x:hover::after  { transform: translate(-50%, -50%) rotate(45deg); }
+
+#dawn-links .dl-imain {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 8px 20px 72px;
+}
+
+#dawn-links .dl-hero {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 0 0 30px -2px;
+}
+#dawn-links .dl-hero-arc { flex-shrink: 0; width: 30px; height: 132px; overflow: visible; }
+#dawn-links .dl-hero-arc { transform-origin: -130px 66px; }
+#dawn-links .dl-info.is-open .dl-hero-arc { animation: dl-arc-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+@keyframes dl-arc-in { from { transform: rotate(-45deg); } }
+
+#dawn-links .dl-hero-num {
+    font-family: var(--dl-mono);
+    font-size: var(--dl-hero-size);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--dl-num);
+}
+#dawn-links .dl-hero-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+    color: #1a1a1a;
+}
+#dawn-links .dl-hero-desc {
+    margin-top: 4px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--dl-sub);
+    word-break: keep-all;
+}
+
+/* ---- INFO 칸 (예전 INFO 디자인) ---- */
+#dawn-links .dl-panel {
+    position: relative;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+#dawn-links .dl-phead {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 0 0 2px;
+    border-bottom: 1px solid var(--dl-ink);
+}
+#dawn-links .dl-pmenu {
+    flex-shrink: 0;
+    width: 12px;
+    height: 9px;
+    background:
+        linear-gradient(#111111, #111111) 0 0    / 100% 1.5px no-repeat,
+        linear-gradient(#111111, #111111) 0 50%  / 100% 1.5px no-repeat,
+        linear-gradient(#111111, #111111) 0 100% / 100% 1.5px no-repeat;
+}
+#dawn-links .dl-ptitle {
+    flex: 1 1 auto;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: var(--dl-ink);
+}
+#dawn-links .dl-pdots { display: flex; gap: 3px; }
+#dawn-links .dl-pdots::before,
+#dawn-links .dl-pdots::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--dl-ink);
+}
+#dawn-links .dl-pdots::before { background: var(--dl-ink); }
+#dawn-links .dl-pclose {
+    position: relative;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    transition: background 0.15s;
+}
+#dawn-links .dl-pclose:hover { background: var(--dl-soft); }
+#dawn-links .dl-pclose::before,
+#dawn-links .dl-pclose::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 11px;
+    height: 1.5px;
+    background: var(--dl-ink);
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+#dawn-links .dl-pclose::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+#dawn-links .dl-ibody { padding: 0 0 8px; }
+
+#dawn-links .dl-tags { display: flex; flex-wrap: nowrap; gap: 0.5em; font-size: var(--dl-tag-size, 12.8px); }
+#dawn-links .dl-tags.dl-tags--wrap { flex-wrap: wrap; }
+#dawn-links .dl-tag {
+    flex-shrink: 0;
+    padding: 0.45em 0.8em 0.38em;
+    border: 1px solid var(--dl-ink);
+    white-space: nowrap;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--dl-ink);
+}
+
+#dawn-links .dl-ihead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--dl-ink);
+    font-family: var(--dl-font);
+    font-size: 0.92rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    color: var(--dl-ink);
+}
+#dawn-links .dl-idx {
+    font-family: var(--dl-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: #b5b5b5;
+}
+
+#dawn-links .dl-pair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding: 15px 2px;
+    border-bottom: 1px solid var(--dl-hair);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+#dawn-links .dl-pnames { font-weight: 700; color: var(--dl-ink); }
+#dawn-links .dl-pcode {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dl-muted);
+}
+#dawn-links .dl-ptag {
+    padding: 3px 8px 2px;
+    background: var(--dl-ink);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+#dawn-links .dl-list li {
+    position: relative;
+    padding: 12px 2px 12px 18px;
+    border-bottom: 1px solid var(--dl-hair);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--dl-text);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+#dawn-links .dl-list li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: calc(12px + 0.825em - 3px);
+    width: 6px;
+    height: 6px;
+    background: var(--dl-ink);
+}
+#dawn-links .dl-list--ng li::before { background: transparent; border: 1px solid var(--dl-ink); }
+
+/* LIST — 처음엔 접혀 있고 누를 때마다 펼침 / 접힘 */
+#dawn-links .dl-fold {
+    margin-top: 40px;
+    border-top: 1px solid var(--dl-ink);
+    border-bottom: 1px solid var(--dl-ink);
+}
+#dawn-links .dl-fold summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 2px;
+    list-style: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--dl-ink);
+    cursor: pointer;
+}
+#dawn-links .dl-fold summary::-webkit-details-marker { display: none; }
+#dawn-links .dl-fold summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-right: 4px;
+    border-right: 1.5px solid var(--dl-muted);
+    border-bottom: 1.5px solid var(--dl-muted);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s;
+}
+#dawn-links .dl-fold summary:hover::after { border-color: var(--dl-ink); }
+#dawn-links .dl-fold details[open] summary::after { border-color: var(--dl-ink); transform: translateY(2px) rotate(-135deg); }
+#dawn-links .dl-fold-body { padding: 0 2px 22px; }
+#dawn-links .dl-fold details[open] .dl-fold-body { animation: dl-rise 0.3s ease; }
+@keyframes dl-rise { from { opacity: 0; transform: translateY(-4px); } }
+#dawn-links .dl-fold .dl-list li:last-child { border-bottom: 0; }
+#dawn-links .dl-note {
+    margin-top: 4px;
+    padding: 12px 2px 0;
+    border-top: 1px solid var(--dl-hair);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--dl-muted);
+    word-break: keep-all;
+}
+
+#dawn-links .dl-back {
+    display: flex;
+    justify-content: center;
+    margin-top: 34px;
+}
+#dawn-links .dl-back button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 4px;
+    font-family: var(--dl-mono);
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: var(--dl-sub);
+    transition: color 0.15s;
+}
+#dawn-links .dl-back button i { width: 34px; height: 1px; background: currentColor; transition: width 0.25s; }
+#dawn-links .dl-back button:hover { color: var(--dl-ink); }
+#dawn-links .dl-back button:hover i { width: 46px; }
+
+
+/* ---------- 5-2. BANNER 화면 (교환 배너 · 내 배너) ---------- */
+#dawn-links .dl-ihead--first { margin-top: 0; }
+
+/* 내 배너 + 퍼가기 코드 */
+#dawn-links .dl-mybn[hidden] { display: none; }
+#dawn-links .dl-code {
+    display: flex;
+    align-items: stretch;
+    margin-top: 18px;
+    border: 1px solid var(--dl-ink);
+}
+#dawn-links .dl-code code {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 11px 12px 10px;
+    font-family: var(--dl-mono);
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--dl-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: all;
+    -webkit-user-select: all;
+}
+#dawn-links .dl-copy {
+    flex-shrink: 0;
+    min-width: 84px;
+    padding: 0 14px;
+    border-left: 1px solid var(--dl-ink);
+    font-family: var(--dl-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--dl-ink);
+    transition: background 0.15s, color 0.15s;
+}
+#dawn-links .dl-copy:hover,
+#dawn-links .dl-copy.is-done { background: var(--dl-ink); color: #ffffff; }
+
+/* 교환 배너 — 넓은 화면 2줄 · 휴대폰 1줄 */
+#dawn-links .dl-bns {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+}
+#dawn-links .dl-mybn:not([hidden]) + .dl-bns { margin-top: 44px; }   /* 내 배너가 있으면 그 아래로 한 칸 띄워요 */
+#dawn-links .dl-bn { display: block; min-width: 0; }
+#dawn-links .dl-bn-img {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 1;                /* 배너 칸은 늘 4:1 */
+    border: 1px solid var(--dl-hair);
+    background: #ffffff;
+    transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#dawn-links .dl-bn-img img {           /* 크기가 다른 이미지도 가운데를 기준으로 4:1에 맞춰 잘려요 */
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+#dawn-links a.dl-bn[href]:hover .dl-bn-img { border-color: var(--dl-ink); transform: translateY(-2px); }
+#dawn-links .dl-bn.is-nolink { cursor: default; }
+/* 이미지가 없거나 안 불러와질 때 : 작은 궤도 무늬 칸 */
+#dawn-links .dl-bn.is-empty .dl-bn-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 1;
+    background: #fafafa repeating-radial-gradient(circle at -12% 50%, transparent 0 17px, #e6e6e6 17px 18px);
+}
+/* 배너를 흑백으로 보이게 하려면 아래 두 줄의 주석(/* */)을 풀어 주세요 — 마우스를 올리면 원래 색으로 돌아와요 */
+/* #dawn-links .dl-bn-img img { filter: grayscale(1); transition: filter 0.3s; } */
+/* #dawn-links a.dl-bn[href]:hover .dl-bn-img img { filter: none; } */
+
+/* 좁은 칸 (자동으로 붙는 class) */
+#dawn-links.dl-narrow .dl-ibody { padding: 0 0 8px; }
+#dawn-links.dl-narrow .dl-ihead,
+#dawn-links.dl-narrow .dl-fold { margin-top: 34px; }
+#dawn-links.dl-narrow .dl-list li { font-size: 0.9rem; }
+#dawn-links.dl-narrow .dl-hero { gap: 14px; }
+#dawn-links.dl-narrow .dl-hero-arc { height: 112px; }
+
+
+/* ---------- 6. 배경음악 버튼 (화면 오른쪽 아래) ---------- */
+#dawn-links-bgm,
+#dawn-links .dl-bgm-btn {
+    position: fixed;
+    right: 22px;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #111111;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: transform 0.2s ease;
+}
+#dawn-links-bgm[hidden] { display: none; }
+#dawn-links-bgm:hover { transform: scale(1.06); }
+#dawn-links-bgm:focus-visible { outline: 1.5px solid #111111; outline-offset: 3px; }
+#dawn-links-bgm i {
+    display: block;
+    width: 2px;
+    height: 4px;
+    border-radius: 1px;
+    background: #111111;
+}
+/* 켜져 있을 때 : 막대가 출렁여요 */
+#dawn-links-bgm.is-on i { animation: dl-eq 1s ease-in-out infinite; }
+#dawn-links-bgm.is-on i:nth-child(2) { animation-delay: -0.35s; }
+#dawn-links-bgm.is-on i:nth-child(3) { animation-delay: -0.7s; }
+#dawn-links-bgm.is-on i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes dl-eq { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(3.75); } }
+/* 꺼져 있을 때 : 사선 한 줄 */
+#dawn-links-bgm::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 24px;
+    height: 1.5px;
+    background: #111111;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    transition: opacity 0.2s ease;
+}
+#dawn-links-bgm.is-on::after { opacity: 0; }
+</style>
+</head>
+<body>
+
+<div id="dawn-links" lang="ko">
+
+    <!-- =====================================================
+         첫 화면 — 궤도 위 카테고리 4개
+         숫자에 마우스를 잠깐 올리면 궤도가 부드럽게 돌아서
+         그 숫자를 가운데로 데려와요. 가운데 숫자를 누르면 열려요.
+         ===================================================== -->
+    <div class="dl-stage">
+        <div class="dl-cosmos">
+
+            <svg class="dl-orbits" aria-hidden="true" focusable="false">
+
+                <!-- 레코드판 홈처럼 촘촘한 궤도 (숫자가 돌 때 같이 크게 돌아요) -->
+                <g data-par="2.8">
+                    <g class="dl-in" style="--in:.05s">
+                        <g class="dl-spin" style="--dur:120s">
+                            <circle class="dl-groove" data-k="0.955" pathLength="360" stroke-dasharray="7 2.5 1.5 2.5"/>
+                        </g>
+                        <g class="dl-spin dl-ccw" style="--dur:150s">
+                            <circle class="dl-groove dl-faint" data-k="0.86" pathLength="360" stroke-dasharray="0.001 2.4"/>
+                        </g>
+                        <g class="dl-spin" style="--dur:90s; --delay:-20s">
+                            <circle class="dl-arc" data-k="0.705" pathLength="360" stroke-dasharray="44 8 14 8 6 280"/>
+                            <circle class="dl-pl1" data-x="0.705" r="3.2"/>
+                        </g>
+                    </g>
+                </g>
+
+                <!-- 점선 궤도 (반대로 돌아요) -->
+                <g data-par="2.4">
+                    <g class="dl-in" style="--in:.1s">
+                        <g class="dl-spin dl-ccw" style="--dur:180s">
+                            <circle class="dl-dots" data-k="0.9" pathLength="360" stroke-dasharray="0.001 3"/>
+                        </g>
+                        <g class="dl-spin" style="--dur:96s; --delay:-30s"><circle class="dl-pl2" data-x="0.9" r="2.3"/></g>
+                    </g>
+                </g>
+
+                <!-- 안쪽 궤도들 -->
+                <g data-par="1.8">
+                    <g class="dl-in" style="--in:.18s">
+                        <circle class="dl-ring" data-k="0.78"/>
+                        <g class="dl-spin" style="--dur:70s; --delay:-6s"><circle class="dl-pl1" data-x="0.78" r="3.8"/></g>
+                        <g class="dl-spin" style="--dur:70s; --delay:-41s"><circle class="dl-pl2" data-x="0.78" r="2.1"/></g>
+                    </g>
+                    <g class="dl-in" style="--in:.26s">
+                        <g class="dl-spin" style="--dur:54s">
+                            <circle class="dl-arc" data-k="0.62" pathLength="100" stroke-dasharray="26 6 3 6 9 50"/>
+                        </g>
+                        <g class="dl-spin dl-ccw" style="--dur:40s; --delay:-12s"><circle class="dl-pl1" data-x="0.62" r="2.7"/></g>
+                    </g>
+                    <g class="dl-in" style="--in:.34s">
+                        <circle class="dl-ring" data-k="0.46"/>
+                        <g class="dl-spin" style="--dur:32s; --delay:-20s"><circle class="dl-pl1" data-x="0.46" r="4.8"/></g>
+                    </g>
+                </g>
+
+                <g data-par="1.4">
+                    <g class="dl-in" style="--in:.42s">
+                        <g class="dl-spin dl-ccw" style="--dur:80s">
+                            <circle class="dl-dots" data-k="0.3" pathLength="360" stroke-dasharray="0.001 6"/>
+                        </g>
+                        <circle class="dl-sun-ring" data-k="0.15"/>
+                        <circle class="dl-sun" r="3.2"/>
+                        <g class="dl-spin" style="--dur:13s"><circle class="dl-pl2" data-x="0.15" r="2"/></g>
+                    </g>
+                </g>
+
+                <!-- 큰 궤도 + 눈금 (숫자들이 이 선 위를 돌아요) -->
+                <g class="dl-in">
+                    <circle class="dl-ring-main" data-k="1"/>
+                    <path class="dl-ticks"/>
+                    <g class="dl-pointer"><circle class="dl-halo" data-x="1" r="9"/></g>
+                </g>
+            </svg>
+
+            <!-- 카테고리 4개 -->
+            <nav class="dl-dial" aria-label="LINKS">
+
+                <!-- 01 INFO : 가운데에서 누르면 INFO 화면이 열려요 -->
+                <a class="dl-oi" data-i="0" href="#info" draggable="false" aria-label="01 INFO — 사용 설명서, 배려 리스트">
+                    <span class="dl-dot"></span>
+                    <span class="dl-label">
+                        <span class="dl-num">01</span>
+                        <span class="dl-meta">
+                            <span class="dl-title">INFO</span>
+                            <span class="dl-desc">사용 설명서, 배려 리스트</span>
+                        </span>
+                    </span>
+                </a>
+
+                <!-- 02 TISTORY -->
+                <a class="dl-oi" data-i="1" href="https://makey-is-on-the-moon.tistory.com/" target="_blank" rel="noopener" draggable="false" aria-label="02 TISTORY — 로그 백업 (새 창)">
+                    <span class="dl-dot"></span>
+                    <span class="dl-label">
+                        <span class="dl-num">02</span>
+                        <span class="dl-meta">
+                            <span class="dl-title">TISTORY</span>
+                            <span class="dl-desc">로그 백업</span>
+                        </span>
+                    </span>
+                </a>
+
+                <!-- 03 BACK UP -->
+                <a class="dl-oi" data-i="2" href="https://moonshot486.naru.pub/" target="_blank" rel="noopener" draggable="false" aria-label="03 BACK UP — 캐릭터 프로필 및 이미지 백업 (새 창)">
+                    <span class="dl-dot"></span>
+                    <span class="dl-label">
+                        <span class="dl-num">03</span>
+                        <span class="dl-meta">
+                            <span class="dl-title">PAIR HOME</span>
+                            <span class="dl-desc">캐릭터 프로필 및 이미지&nbsp;백업</span>
+                        </span>
+                    </span>
+                </a>
+
+                <!-- 04 PROMPT -->
+                <a class="dl-oi" data-i="3" href="https://app.notion.com/p/Pair-Prompt-3d96cf8bc6a6800bbe37f5feb37ab4d1" target="_blank" rel="noopener" draggable="false" aria-label="04 PROMPT — 페어 프롬포트 (새 창)">
+                    <span class="dl-dot"></span>
+                    <span class="dl-label">
+                        <span class="dl-num">04</span>
+                        <span class="dl-meta">
+                            <span class="dl-title">PROMPT</span>
+                            <span class="dl-desc">페어 프롬포트</span>
+                        </span>
+                    </span>
+                </a>
+
+                <!-- 05 BANNER : 가운데에서 누르면 BANNER 화면이 열려요 -->
+                <a class="dl-oi" data-i="4" href="#banner" draggable="false" aria-label="05 BANNER — 배너 교환">
+                    <span class="dl-dot"></span>
+                    <span class="dl-label">
+                        <span class="dl-num">05</span>
+                        <span class="dl-meta">
+                            <span class="dl-title">BANNER</span>
+                            <span class="dl-desc">배너 목록</span>
+                        </span>
+                    </span>
+                </a>
+            </nav>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         INFO 화면 (01 INFO를 누르면 열려요)
+         ===================================================== -->
+    <div class="dl-info" data-panel="info" role="dialog" aria-modal="true" aria-label="INFO" inert>
+
+        <div class="dl-itop">
+            <button class="dl-x" type="button" data-close aria-label="INFO 닫기"></button>
+        </div>
+
+        <div class="dl-imain">
+
+            <div class="dl-hero">
+                <svg class="dl-hero-arc" viewBox="0 0 30 132" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="dl-hero-fade" gradientUnits="userSpaceOnUse" x1="0" y1="-34" x2="0" y2="166">
+                            <stop offset="0" stop-color="#8f8f8f" stop-opacity="0"/>
+                            <stop offset="0.3" stop-color="#8f8f8f"/>
+                            <stop offset="0.7" stop-color="#8f8f8f"/>
+                            <stop offset="1" stop-color="#8f8f8f" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <g class="dl-hero-g">
+                        <path d="M-15.1 -30.4A150 150 0 0 1 -15.1 162.4" fill="none" stroke="url(#dl-hero-fade)" stroke-width="1"/>
+                        <circle cx="8.6" cy="8.6" r="2.8" fill="#a8a8a8"/>
+                        <circle cx="8.6" cy="123.4" r="2.8" fill="#a8a8a8"/>
+                        <circle cx="20" cy="66" r="3.6" fill="#2b2b2b"/>
+                    </g>
+                </svg>
+                <span class="dl-hero-num">01</span>
+                <div>
+                    <p class="dl-hero-title">INFO</p>
+                    <p class="dl-hero-desc">사용 설명서, 배려 리스트</p>
+                </div>
+            </div>
+
+            <section class="dl-panel" aria-label="INFO">
+                <div class="dl-ibody">
+
+                    <!-- 태그 — 하나씩 <span class="dl-tag">글자</span> -->
+                    <div class="dl-tags">
+                        <span class="dl-tag">성인 여성</span>
+                        <span class="dl-tag">HL 위주 ALL</span>
+                        <span class="dl-tag">CBC ONLY</span>
+                        <span class="dl-tag">Caveduck</span>
+                        <span class="dl-tag">Elyn</span>
+                        <span class="dl-tag">teapot</span>
+                        <span class="dl-tag">AI 짤뽑</span>
+                    </div>
+
+                    <h2 class="dl-ihead">PAIR <span class="dl-idx">01</span></h2>
+                    <div class="dl-pairs">
+                        <div class="dl-pair">
+                            <span class="dl-pnames">4 x 이젤 메이어</span>
+                            <span class="dl-pcode">JELLYPPO (젤리포) <em class="dl-ptag">only</em></span>
+                        </div>
+                        <div class="dl-pair">
+                            <span class="dl-pnames">MATE(진휘겸) x KINA(서이진)</span>
+                            <span class="dl-pcode">MAKEY (메이키) <em class="dl-ptag">open 성향 반사</em></span>
+                        </div>
+                    </div>
+
+                    <h2 class="dl-ihead">ABOUT ME <span class="dl-idx">02</span></h2>
+                    <ul class="dl-list">
+                        <li>Fearless (Mate), Aftermess (4) 위주 · 본명 필터 없이 언급 · 캐릭터 찍먹 有</li>
+                        <li>AI 짤뽑 O '뮤트 키워드 : 얭짤' 에셋은 필터 없이 업로드</li>
+                        <li>트청 · 트정 잦으며 편의를 위해 트위터 기능 적극 이용. 재연결 매우 ok</li>
+                        <li>Aftermess only · Fearless open 성향 반사</li>
+                        <li>비윤리적 소재 (근친, dv) 선호</li>
+                        <li>퍼블트로 자주 언급하는 겹드림 · 배려 중인 겹드림 존재할 경우 연결 X</li>
+                        <li>1T1D 배려 리스트 기재 필요 X, 원하실 경우 상호 작성. 편하게 말씀해주세요.</li>
+                        <li>(9/26~) 선 팔로우 제외 9월 이후 Aftermess 유입과 연결하지 않습니다.</li>
+                    </ul>
+
+                    <h2 class="dl-ihead">NG <span class="dl-idx">03</span></h2>
+                    <ul class="dl-list dl-list--ng">
+                        <li>필터 없는 R-18 G-18 업로드</li>
+                        <li>계정주 미성년자 · 남성</li>
+                        <li>일방적 교류 및 배려 (최소 상호 맘찍 교류 원해요!)</li>
+                        <li>짤뽑 및 커미션 업로드 위주 계정</li>
+                        <li>지속적인 마이너스 플로우 유입<br>(대부분 마플에 말 얹지 않으며 관련 뮤트 단어가 많아 멘션 알림을 자주 놓칩니다...)</li>
+                        <li>AI 이중 잣대, AI 이미지 RT 방치</li>
+                        <li>Aftermess 제작자 이슈에 언급된 드림 및 해당 드림러 겹트</li>
+                    </ul>
+
+                    <!-- LIST : 처음엔 접혀 있고, 누르면 펼쳐져요 (처음부터 펼쳐 두려면 <details open>) -->
+                    <div class="dl-fold">
+                        <details>
+                            <summary>LIST</summary>
+                            <div class="dl-fold-body">
+                                <!-- 한 줄에 하나씩 <li>내용</li> -->
+                                <ul class="dl-list">
+                                    <li>Fearless - 타이탄</li>
+                                    <li>arch - 윈터 바이브</li>
+                                    <li>bluefairy - 빠삐코</li>
+                                </ul>
+                                <p class="dl-note">해당 캐릭터 메인은 연결하지 않습니다.</p>
+                            </div>
+                        </details>
+                    </div>
+
+                </div>
+            </section>
+
+            <p class="dl-back"><button type="button" data-close><i></i>BACK TO LINKS</button></p>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         BANNER 화면 (05 BANNER를 누르면 열려요)
+         ===================================================== -->
+    <div class="dl-info" data-panel="banner" role="dialog" aria-modal="true" aria-label="BANNER" inert>
+
+        <div class="dl-itop">
+            <button class="dl-x" type="button" data-close aria-label="BANNER 닫기"></button>
+        </div>
+
+        <div class="dl-imain">
+
+            <div class="dl-hero">
+                <svg class="dl-hero-arc" viewBox="0 0 30 132" aria-hidden="true" focusable="false">
+                    <g class="dl-hero-g">
+                        <path d="M-15.1 -30.4A150 150 0 0 1 -15.1 162.4" fill="none" stroke="url(#dl-hero-fade)" stroke-width="1"/>
+                        <circle cx="8.6" cy="8.6" r="2.8" fill="#a8a8a8"/>
+                        <circle cx="8.6" cy="123.4" r="2.8" fill="#a8a8a8"/>
+                        <circle cx="20" cy="66" r="3.6" fill="#2b2b2b"/>
+                    </g>
+                </svg>
+                <span class="dl-hero-num">05</span>
+                <div>
+                    <p class="dl-hero-title">BANNER</p>
+                    <p class="dl-hero-desc">배너 목록</p>
+                </div>
+            </div>
+
+            <section class="dl-panel" aria-label="BANNER">
+                <div class="dl-ibody">
+
+                    <!-- ▼ 내 배너 (다른 사람이 퍼 갈 수 있게)
+                         data-src  : 내 배너 이미지 주소  예) data-src="https://moonshot486.naru.pub/banner.gif"
+                         data-link : 배너를 누르면 갈 주소 (비워 두면 지금 이 페이지 주소)
+                         data-alt  : 배너 이름
+                         · data-src를 비워 두면 이 칸은 안 보여요
+                         · 배너 그림은 보이지 않고, 퍼가기 코드와 COPY 버튼만 나와요
+                         · COPY를 누르면 다른 사람이 자기 블로그에 붙여 넣을 HTML 코드가 복사돼요 -->
+                    <div class="dl-mybn" data-src="https://makey.naru.pub/DAWN%20%EA%B6%A4%EB%8F%84%20%EB%B0%B0%EB%84%88%20(1).gif" data-link="" data-alt="DAWN">
+                        <h2 class="dl-ihead dl-ihead--first">MY BANNER <span class="dl-idx">01</span></h2>
+                        <div class="dl-code">
+                            <code></code>
+                            <button class="dl-copy" type="button" aria-label="배너 코드 복사">COPY</button>
+                        </div>
+                    </div>
+
+                    <!-- ▼ 교환한 배너 — 배너 하나 = 아래 한 줄
+                           <a class="dl-bn" href="https://블로그 주소/" target="_blank" rel="noopener"><img src="배너 이미지 주소" alt="" loading="lazy"></a>
+                         · 블로그 주소는 꼭 https:// 부터 적어 주세요
+                         · alt="" 안에 블로그 이름을 적어 두면 화면 읽기 프로그램용으로 쓰여요 (화면에는 안 보여요, 비워 둬도 돼요)
+                         · 이미지 주소를 비워 두면 작은 궤도 무늬 칸으로 보여요
+                         · 순서를 바꾸려면 줄 순서만 바꾸면 돼요 / 필요 없는 줄은 지우면 돼요 -->
+                    <div class="dl-bns">
+                        <a class="dl-bn" href="https://titan-love.tistory.com/" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HYx7B-VaEAAhD5D?format=png&name=900x900" alt="샤" loading="lazy"></a>
+                        <a class="dl-bn" href="http://t.co/4Zxh6fpQBL" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HYYoNxDa0AAQj50?format=jpg&name=large" alt="댕" loading="lazy"></a>
+                        <a class="dl-bn" href="https://app.notion.com/p/VellancolliE-42ffe6e97aba80948945ffe4916132c9?source=copy_link" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HY6tfF6aQAAQW7r?format=png&name=small" alt="벨랑" loading="lazy"></a>
+                        <a class="dl-bn" href="https://o512.tistory.com/" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HYyifHObsAAgbvo?format=jpg&name=medium" alt="톳" loading="lazy"></a>
+                        <a class="dl-bn" href="https://mchanning.tistory.com/" target="_blank" rel="noopener"><img src="https://pbs.twimg.com/media/HY7OvQMaQAA3u_r?format=png&name=large" alt="마고" loading="lazy"></a>
+                        <a class="dl-bn" href="https://luvinfo.me/ywoon" target="_blank" rel="noopener"><img src="https://makey.naru.pub/HY9oIzob0AAEhrf.jpg" alt="여운" loading="lazy"></a>                                                                                         <a class="dl-bn" href="https://luvinfo.me/tv" target="_blank" rel="noopener"><img src="https://makey.naru.pub/dimg_1796728547371_0.png" alt="반장" loading="lazy"></a>                                
+                    </div>
+
+                </div>
+            </section>
+
+            <p class="dl-back"><button type="button" data-close><i></i>BACK TO LINKS</button></p>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         배경음악 (무한 반복)
+         ▼ src="" 따옴표 안에 BGM 파일 주소를 넣어 주세요
+           예) src="https://moonshot486.naru.pub/bgm.mp3"
+         · 주소를 넣기 전에는 버튼이 숨겨져 있어요
+         · 버튼은 화면 오른쪽 아래에 떠 있어요 (누르면 켜기 / 끄기)
+         ===================================================== -->
+    <audio class="dl-bgm" src="Finding My Memories.mp3" loop preload="metadata"></audio>
+    <button class="dl-bgm-btn" type="button" aria-label="배경음악 켜기" aria-pressed="false"><i></i><i></i><i></i><i></i></button>
+</div>
+
+
+<script>
+(function () {
+    'use strict';
+
+    /* ---------- 시작 준비 ---------- */
+    var roots = document.querySelectorAll('#dawn-links');
+    var root = roots[roots.length - 1];
+    if (!root) return;
+
+    // 같은 페이지를 여러 번 불러와도 겹치지 않게 예전 것은 정리
+    if (window.__dawnLinks && typeof window.__dawnLinks.destroy === 'function') {
+        try { window.__dawnLinks.destroy(); } catch (err) {}
+    }
+
+    var COUNT = 5;
+    var INFO = 0;
+    var BANNER = 4;
+    var HALF = COUNT % 2 ? COUNT / 2 : COUNT / 2 - 0.5;   // 가운데 위 · 아래로 보이는 칸 (5개 → 위 2칸 · 아래 2칸)
+    var ORBIT = 1.24;      // 궤도 크기 — 1이면 위아래 끝에 딱 닿는 크기, 숫자를 키우면 궤도가 더 커져요
+    var ORBIT_X = 0.5;     // 궤도 가로 위치 — 0이면 원 가운데가 화면 왼쪽 끝, 1이면 궤도 + 글자가 화면 가운데쯤 (0.5 = 그 중간)
+
+    // 이 파일을 단독으로 열었는지, 사이트 칸 안에 들어갔는지
+    var standalone = root.parentElement === document.body;
+    if (standalone) document.documentElement.classList.add('dl-page');
+
+    function q(sel) { return root.querySelector(sel); }
+    var stage    = q('.dl-stage');
+    var cosmos   = q('.dl-cosmos');
+    var svg      = q('.dl-orbits');
+    var ticks    = q('.dl-ticks');
+    var panels   = {};                     // 눌러서 열리는 화면 : info · banner
+    Array.prototype.forEach.call(root.querySelectorAll('.dl-info[data-panel]'), function (p) {
+        panels[p.getAttribute('data-panel')] = { name: p.getAttribute('data-panel'), el: p, top: p.querySelector('.dl-itop'), main: p.querySelector('.dl-imain'), close: p.querySelector('.dl-x') };
+    });
+    var cur = null;                        // 지금 열려 있는 화면
+    var tagsEl   = q('.dl-tags');
+    var parGroups = Array.prototype.slice.call(svg.querySelectorAll('[data-par]'));
+    var radiusEls = Array.prototype.slice.call(svg.querySelectorAll('[data-k]'));
+    var planetEls = Array.prototype.slice.call(svg.querySelectorAll('[data-x]'));
+    planetEls.forEach(function (c) { c.setAttribute('data-r0', c.getAttribute('r')); });
+
+    // 늘 도는 궤도 (style의 --dur · --delay, dl-ccw = 반대로) · 처음 들어올 때 도는 궤도 (--in)
+    function secs(el, name, def) {
+        var v = (el.style.getPropertyValue(name) || '').trim();
+        if (!v) return def;
+        var n = parseFloat(v);
+        if (isNaN(n)) return def;
+        return /ms$/.test(v) ? n / 1000 : n;
+    }
+    var spins = Array.prototype.map.call(svg.querySelectorAll('.dl-spin'), function (g) {
+        return { el: g, dur: Math.max(0.1, secs(g, '--dur', 60)), delay: secs(g, '--delay', 0), dir: g.classList.contains('dl-ccw') ? -1 : 1 };
+    });
+    var intros = Array.prototype.map.call(svg.querySelectorAll('.dl-in'), function (g) {
+        return { el: g, delay: secs(g, '--in', 0), done: false };
+    });
+
+    var items = Array.prototype.map.call(root.querySelectorAll('.dl-oi'), function (el) {
+        return {
+            el: el,
+            i: +el.getAttribute('data-i'),
+            dot: el.querySelector('.dl-dot'),
+            label: el.querySelector('.dl-label'),
+            num: el.querySelector('.dl-num'),
+            meta: el.querySelector('.dl-meta'),
+            title: el.querySelector('.dl-title'),
+            desc: el.querySelector('.dl-desc'),
+            op: 1
+        };
+    });
+
+    /* ---------- 상태 ---------- */
+    var G = { ready: false, W: 0, H: 0, cx: 0, cy: 0, R: 300, N: 90, S: 24, mode: 'side', vis: 60,
+              gapA: 24, gapM: 16, gapAin: 11, gapMin: 10, sIn: 0.5, tsIn: 0.7,
+              numW: 100, titleH: 24, descH: 44, blockH: 90, labelW: 300 };
+    var pos = 0;           // 지금 궤도 위치 (숫자 칸 단위, 도는 중에는 사이 값)
+    var vel = 0;           // 도는 속도
+    var goal = 0;          // 목표를 한 번 더 부드럽게 따라가는 값 → 출발과 멈춤이 둘 다 부드러워요
+    var target = 0;        // 멈출 위치
+    var moving = false;
+    var calm = 1;          // 처음 들어올 때만 더 천천히
+    var raf = 0, alive = true, dirty = true, introPending = true;
+    var infoOpen = false, pushed = false;
+    var autoH = false, baseH = 0;
+    var lastPt = null, hovPt = null, hov = null, stale = null, dwell = 0;
+    var booted = false;    // 글꼴 · 화면 크기가 자리 잡은 뒤 처음 한 번 보여 줬는지
+    var T0 = performance.now(), lastSpin = 0, introT = -1;   // introT : -1 시작 전 · 0 이상 도는 중 · -2 끝
+
+    /* ---------- 작은 도구 ---------- */
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function mod(n, m) { return ((n % m) + m) % m; }
+    function wrapD(d) { return mod(d + HALF, COUNT) - HALF; }      // 위 2칸 · 가운데 · 아래 2칸
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function rad(d) { return d * Math.PI / 180; }
+    function smooth(e) { return e * e * (3 - 2 * e); }
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function textRot(t) {                         // 많이 기울어진 글자는 덜 기울여서 읽기 쉽게
+        var a = Math.abs(t);
+        return a <= 30 ? t : (t < 0 ? -1 : 1) * (30 + (a - 30) * 0.5);
+    }
+    function mix(c1, c2, t) {
+        return 'rgb(' + Math.round(lerp(c1[0], c2[0], t)) + ',' + Math.round(lerp(c1[1], c2[1], t)) + ',' + Math.round(lerp(c1[2], c2[2], t)) + ')';
+    }
+    var NUM0 = [200, 200, 200], NUM1 = [58, 58, 58];
+    var TTL0 = [120, 120, 120], TTL1 = [26, 26, 26];
+    var DOT0 = [168, 168, 168], DOT1 = [43, 43, 43];
+    function activeIndex() { return mod(target, COUNT); }
+
+
+    /* ---------- 칸 크기에 맞춰 자리 잡기 ---------- */
+    // 칸 오른쪽 바깥에 비어 있는 자리 (사이트 화면 안에서만, 잘리는 칸이 있으면 그 안까지만)
+    function rightRoom() {
+        if (standalone) return 0;
+        var r = root.getBoundingClientRect();
+        var limit = document.documentElement.clientWidth || window.innerWidth;
+        for (var el = root.parentElement; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+            var cs = getComputedStyle(el);
+            if (cs.overflowX !== 'visible' || (cs.contain || '').indexOf('paint') !== -1) { limit = Math.min(limit, el.getBoundingClientRect().right); break; }
+        }
+        return Math.max(0, limit - r.right - 12);
+    }
+
+    // 설명 글이 한 줄로 들어가는 너비
+    function naturalDescW() {
+        var w = 0;
+        items.forEach(function (it) {
+            it.desc.style.width = 'auto';
+            it.desc.style.whiteSpace = 'nowrap';
+            w = Math.max(w, it.desc.offsetWidth);
+            it.desc.style.whiteSpace = '';
+        });
+        return w;
+    }
+
+    function applySizes(N, textW) {
+        var Ts = clamp(N * 0.25, 17, 26), Ds = clamp(N * 0.19, 14.5, 18.5);
+        root.style.setProperty('--dl-num-size', N.toFixed(1) + 'px');
+        root.style.setProperty('--dl-title-size', Ts.toFixed(2) + 'px');
+        root.style.setProperty('--dl-desc-size', Ds.toFixed(2) + 'px');
+        items.forEach(function (it) { it.desc.style.width = Math.round(textW) + 'px'; });
+        var m = { N: N, Ts: Ts, numW: 0, titleH: 0, titleW: 0, descH: 0 };
+        items.forEach(function (it) {
+            m.numW = Math.max(m.numW, it.num.offsetWidth);
+            m.titleH = Math.max(m.titleH, it.title.offsetHeight);
+            m.titleW = Math.max(m.titleW, it.title.offsetWidth);
+            m.descH = Math.max(m.descH, it.desc.offsetHeight);
+        });
+        return m;
+    }
+
+    // 큰 궤도 : 위 · 아래 끝을 넘칠 만큼 크게, 왼쪽은 화면 끝까지 꽉 차게 (크기는 위의 ORBIT)
+    function solve(mode, N, textW, m, W, H, pad, room) {
+        var gapA = Math.max(0.3 * N, 20), gapM = 0.2 * N, gapAin = 0.14 * N, gapMin = 0.12 * N, sIn = 0.5;
+        var tsIn = clamp(13.5 / m.Ts, 0.5, 0.85);
+        var labelW = mode === 'side' ? gapA + m.numW + gapM + textW : gapA + Math.max(m.numW, textW);
+        var blockH = mode === 'side' ? Math.max(0.86 * N, m.titleH + m.descH) : N + m.titleH + m.descH;
+        var half = blockH / 2, hIn = 0.3 * N;
+        var Lin = gapAin + sIn * m.numW + gapMin + tsIn * m.titleW;
+        var hh = H / 2, R, cx;
+        var A = W - pad - labelW;                      // 궤도 오른쪽 끝이 올 수 있는 자리
+        var E = A < hh ? clamp(hh - A, 0, room || 0) : 0;   // 칸 오른쪽 바깥이 비어 있으면 그만큼 오른쪽으로 → 궤도가 더 많이 보여요
+        A += E;
+        if (A >= hh) {
+            // 궤도 가로 자리 : 원 가운데가 왼쪽 끝인 자리(0) ~ 궤도 + 글자 묶음이 화면 가운데쯤인 자리(1) 사이 (ORBIT_X)
+            var R0 = hh * ORBIT, Ac = (W + hh - labelW - pad) / 2;
+            var At = E > 0 ? A : lerp(Math.min(R0, Ac), Ac, ORBIT_X);
+            // 궤도는 크게 — 원이 왼쪽 끝 너머까지 이어져서 왼쪽 빈 곳을 궤도 무늬로 채워요
+            R = Math.max(R0, At / 2 + 24);
+            cx = At - R;
+            A = At;
+        }
+        else { A = Math.max(A, 60); R = (A * A + hh * hh) / (2 * A); cx = A - R; }      // 좁은 칸 : 원의 가운데가 왼쪽 밖
+        // 숫자가 놓일 수 있는 가장 큰 각도 (점이 보이고, 글자가 칸 위아래를 넘지 않게)
+        var vis = 0;
+        for (var t = 1; t <= 85; t += 0.5) {
+            var r = textRot(t);
+            var okX = cx + R * Math.cos(rad(t)) >= 34;
+            var okY = (R + gapAin) * Math.sin(rad(t)) + Lin * Math.sin(rad(r)) + hIn * Math.cos(rad(r)) <= hh - 8;
+            if (okX && okY) vis = t; else break;
+        }
+        var S = clamp(vis / 2, 14, 32);               // 위 1칸 · 아래 2칸이 다 보이도록 넓게
+        var clear = (R + gapA) * Math.tan(rad(S)) - hIn / Math.cos(rad(S)) - half;
+        return { mode: mode, N: N, textW: textW, S: S, R: R, cx: cx, vis: vis, E: E, ok: clear >= 6 && vis >= 28, clear: clear,
+                 labelW: labelW, blockH: blockH, A: A, gapA: gapA, gapM: gapM, gapAin: gapAin, gapMin: gapMin,
+                 sIn: sIn, tsIn: tsIn, m: m };
+    }
+
+    function infoContentH() { return cur ? cur.top.offsetHeight + cur.main.offsetHeight : 0; }
+
+    // 태그가 한 줄에 다 들어가게 글자 크기 맞추기
+    function fitTags() {
+        if (!tagsEl) return;
+        tagsEl.classList.remove('dl-tags--wrap');
+        root.style.setProperty('--dl-tag-size', '12.8px');
+        var avail = tagsEl.clientWidth, need = tagsEl.scrollWidth;
+        if (avail > 0 && need > avail) {
+            var size = 12.8 * avail / need * 0.985;
+            if (size >= 10) root.style.setProperty('--dl-tag-size', size.toFixed(2) + 'px');
+            else { root.style.setProperty('--dl-tag-size', '12px'); tagsEl.classList.add('dl-tags--wrap'); }   // 아주 좁은 휴대폰에서만 줄바꿈
+        }
+    }
+
+    function layout() {
+        if (!alive) return;
+        if (!root.isConnected) { destroy(); return; }
+        var W = root.clientWidth;
+        if (W < 60) return;                          // 칸이 아직 안 보이면 다음 기회에
+
+        // 칸 높이가 정해져 있는지(단독 페이지 등), 내용에 따라 늘어나는 칸인지 확인
+        root.style.minHeight = '0px';
+        root.style.height = '';
+        var hp = root.clientHeight;
+        autoH = hp < 60;
+        root.classList.toggle('dl-auto', autoH);
+        root.classList.toggle('dl-narrow', W < 600);
+
+        var viewH = window.innerHeight || 800;
+        var H = hp;
+        if (autoH) {
+            // 칸의 맨 위부터 화면 맨 아래까지 (궤도 끝이 위 · 아래에 닿게)
+            var docTop = root.getBoundingClientRect().top + (window.pageYOffset || 0);
+            H = Math.round(clamp(viewH - docTop, Math.max(480, viewH * 0.72), viewH));
+        }
+        baseH = H;
+        if (autoH) root.style.height = (infoOpen ? Math.max(H, infoContentH()) : H) + 'px';
+
+        var pad = clamp(W * 0.04, 16, 44);
+        root.style.setProperty('--dl-pad', pad.toFixed(1) + 'px');
+        root.style.setProperty('--dl-hero-size', clamp(W * 0.15, 54, 88).toFixed(1) + 'px');
+
+        // 글자 크기 (크게)
+        var room = rightRoom();
+        var Nside  = clamp(Math.min(W * 0.16, H * 0.13), 50, 120);
+        var Nstack = clamp(Math.min(W * 0.18, H * 0.12), 50, 112);
+        applySizes(Nside, 200);
+        var nat = naturalDescW() + 2;
+        var tSide  = room > 60 ? clamp(nat, 150, 330) : clamp(W * 0.28, 150, 280);   // 자리가 있으면 설명을 한 줄로
+        var tStack = clamp(W * 0.3, 130, 220);
+        var side  = solve('side', Nside, tSide, applySizes(Nside, tSide), W, H, pad, room);
+        var stack = solve('stack', Nstack, tStack, applySizes(Nstack, tStack), W, H, pad, room);
+        var pick = (side.ok && side.A >= W * 0.3) || !stack.ok ? side : stack;
+        if (pick === side) applySizes(Nside, tSide);
+
+        G.mode = pick.mode; G.N = pick.N; G.S = pick.S; G.R = pick.R; G.vis = pick.vis;
+        G.gapA = pick.gapA; G.gapM = pick.gapM; G.gapAin = pick.gapAin; G.gapMin = pick.gapMin;
+        G.sIn = pick.sIn; G.tsIn = pick.tsIn; G.blockH = pick.blockH; G.labelW = pick.labelW;
+        G.numW = pick.m.numW; G.titleH = pick.m.titleH; G.descH = pick.m.descH;
+        G.W = W; G.H = H; G.cx = pick.cx; G.cy = H / 2; G.E = pick.E;
+        var R = G.R, WE = Math.round(W + G.E);       // 오른쪽으로 넓힌 그림 너비
+
+        cosmos.style.right = 'auto';
+        cosmos.style.width = WE + 'px';
+
+        /* 궤도 그림 — (0,0)이 궤도 한가운데 */
+        svg.setAttribute('width', WE);
+        svg.setAttribute('height', H);
+        svg.setAttribute('viewBox', (-G.cx).toFixed(1) + ' ' + (-G.cy).toFixed(1) + ' ' + WE + ' ' + H);
+        radiusEls.forEach(function (c) {
+            var k = +c.getAttribute('data-k');
+            if (c.hasAttribute('data-a')) {
+                var a = rad(+c.getAttribute('data-a'));
+                c.setAttribute('cx', (k * R * Math.cos(a)).toFixed(1));
+                c.setAttribute('cy', (k * R * Math.sin(a)).toFixed(1));
+            } else {
+                c.setAttribute('r', (k * R).toFixed(1));
+            }
+        });
+        var ps = clamp(R / 300, 0.8, 1.3);
+        planetEls.forEach(function (c) {
+            c.setAttribute('cx', (+c.getAttribute('data-x') * R).toFixed(1));
+            c.setAttribute('cy', 0);
+            c.setAttribute('r', (c.classList.contains('dl-halo') ? 8 : +c.getAttribute('data-r0') * ps).toFixed(2));
+        });
+
+        // 큰 궤도 안쪽 눈금 — 레코드 홈처럼 촘촘하게 (돌 때 잘 보여요)
+        var d = '', sub = G.S / 6, n = Math.ceil(180 / sub);          // 한 바퀴 전체
+        for (var j = -n; j <= n; j++) {
+            if (j % 6 === 0) continue;
+            var t = rad(j * sub), c = Math.cos(t), s = Math.sin(t);
+            var r1 = R - (j % 3 === 0 ? 12 : 8), r2 = R - 3;
+            d += 'M' + (r1 * c).toFixed(1) + ' ' + (r1 * s).toFixed(1) + 'L' + (r2 * c).toFixed(1) + ' ' + (r2 * s).toFixed(1);
+        }
+        ticks.setAttribute('d', d);
+
+        // 궤도는 칸 왼쪽 끝까지 꽉 채워요 (칸 바깥으로 넘치는 부분은 CSS overflow로 잘라요)
+        // ※ 예전엔 mask-image로 잘랐는데, 휴대폰에서 돌아가는 그림 위에 mask가 있으면 깜빡거려서 바꿨어요
+        cosmos.style.transformOrigin = Math.max(0, G.cx).toFixed(1) + 'px ' + G.cy.toFixed(1) + 'px';
+
+        fitTags();
+        G.ready = true;
+        lastW = W; lastVH = viewH;
+        if (booted) {
+            if (introPending) { introPending = false; intro(); }
+            render();                               // 글자를 제자리에 먼저 놓고
+            var now = performance.now();
+            if (introT === -1) { introT = now; introAll(now); }   // 궤도가 살짝 돌며 들어와요
+            spinAll(now);
+            sky.sync();                             // 별은 처음 한 번만 만들고, 화면이 크게 바뀔 때만 새로 만들어요
+            root.classList.add('dl-ready');         // 그다음 한 번에 부드럽게 나타나요
+        }
+        dirty = true;
+        kick();
+    }
+
+
+    /* ---------- 그리기 ---------- */
+    function render() {
+        if (!G.ready) return;
+        items.forEach(function (it) {
+            var dd = wrapD(it.i - pos), phi = dd * G.S;
+            var edge = clamp(Math.min(dd + HALF, COUNT - HALF - dd) / 0.5, 0, 1);   // 맨 위 · 맨 아래 끝에서는 살며시 사라졌다 나타나요
+            var e = smooth(clamp(1 - Math.abs(dd), 0, 1));              // 가운데에 가까울수록 커져요
+            var s = lerp(G.sIn, 1, e), ts = lerp(G.tsIn, 1, e);
+            var gA = lerp(G.gapAin, G.gapA, e);
+            var corr = lerp(textRot(phi) - phi, -phi, e);                  // 가운데 숫자는 똑바로
+
+            it.el.style.transform = 'translate(' + G.cx.toFixed(2) + 'px,' + G.cy.toFixed(2) + 'px) rotate(' + phi.toFixed(3) + 'deg)';
+            it.el.style.opacity = edge.toFixed(3);
+            it.el.style.pointerEvents = edge < 0.4 ? 'none' : '';
+            it.el.classList.toggle('is-active', it.i === activeIndex());
+            it.dot.style.transform = 'translateX(' + G.R.toFixed(2) + 'px) scale(' + lerp(0.8, 1.05, e).toFixed(3) + ')';
+            it.dot.style.background = mix(DOT0, DOT1, e);
+            it.label.style.transform = 'translateX(' + (G.R + gA).toFixed(2) + 'px) rotate(' + corr.toFixed(3) + 'deg)';
+
+            var numY = 0, mx, my;
+            if (G.mode === 'stack') {               // 좁은 칸 : 숫자 아래에 이름 · 설명
+                numY = e * (-G.blockH / 2 + G.N / 2);
+                mx = lerp(G.numW * s + G.gapMin, 0, e);
+                my = lerp(-(G.titleH * ts) / 2, -G.blockH / 2 + G.N, e);
+            } else {                                // 넓은 칸 : 숫자 옆에 이름 · 설명
+                mx = G.numW * s + lerp(G.gapMin, G.gapM, e);
+                my = -(G.titleH * ts) / 2 - e * G.descH / 2;
+            }
+            it.num.style.transform = 'translateY(' + numY.toFixed(2) + 'px) translateY(-50%) scale(' + s.toFixed(4) + ')';
+            it.num.style.color = mix(NUM0, NUM1, e);
+            it.meta.style.transform = 'translate(' + mx.toFixed(2) + 'px,' + my.toFixed(2) + 'px)';
+            it.title.style.transform = 'scale(' + ts.toFixed(4) + ')';
+            it.title.style.color = mix(TTL0, TTL1, e);
+            it.desc.style.opacity = clamp(e * 2 - 1, 0, 1).toFixed(3);
+            it.desc.style.transform = 'translateY(' + ((1 - e) * 6).toFixed(2) + 'px)';
+            it.op = edge;
+        });
+
+        // 레코드판처럼 — 눈금은 숫자와 같이, 안쪽 궤도는 더 크게 돌아요
+        var rot = -pos * G.S;
+        ticks.setAttribute('transform', 'rotate(' + (-mod(pos, 1) * G.S).toFixed(3) + ')');   // 눈금 무늬는 한 칸마다 똑같아서 이렇게 해도 끊김 없이 돌아요
+        parGroups.forEach(function (g) {
+            g.setAttribute('transform', 'rotate(' + (rot * +g.getAttribute('data-par')).toFixed(3) + ')');
+        });
+    }
+
+
+    /* ---------- 모션 : 천천히 출발 → 미끄러지듯 돌다 → 천천히 멈춤 ---------- */
+    function kick() { if (!raf && alive) raf = requestAnimationFrame(frame); }
+
+    var last = 0;
+    function frame(now) {
+        raf = 0;
+        if (!alive) return;
+        if (!root.isConnected) { destroy(); return; }
+        var dt = last ? Math.min(0.04, (now - last) / 1000) : 0.016;
+        last = now;
+        if (moving) {
+            var steps = 4, h = dt / steps;
+            var k1 = 4.4 * calm, w = 7.2 * calm;
+            for (var k = 0; k < steps; k++) {
+                goal += (target - goal) * (1 - Math.exp(-k1 * h));     // 목표가 먼저 살살 움직이고
+                var acc = w * w * (goal - pos) - 2 * w * vel;          // 궤도가 그걸 용수철처럼 따라가요
+                vel += acc * h;
+                pos += vel * h;
+            }
+            dirty = true;
+            if (Math.abs(target - pos) < 0.0008 && Math.abs(vel) < 0.003 && Math.abs(target - goal) < 0.0008) {
+                pos = goal = target; vel = 0; moving = false; calm = 1;
+                render(); dirty = false;
+                markStale();
+            }
+        }
+        if (dirty) { dirty = false; render(); }
+        if (introT >= 0) introAll(now);
+        // 늘 도는 궤도 — 가만히 있을 땐 1초에 30번만 그려서 휴대폰이 덜 힘들어요 (INFO가 열려 있으면 쉬어요)
+        var ambient = booted && G.ready && !infoOpen;
+        if (ambient && (moving || now - lastSpin > 32)) { lastSpin = now; spinAll(now); }
+        if (moving || ambient || introT >= 0) kick(); else last = 0;
+    }
+
+    function spinAll(now) {
+        var t = (now - T0) / 1000;
+        for (var k = 0; k < spins.length; k++) {
+            var s = spins[k];
+            var a = s.dir * 360 * mod((t - s.delay) / s.dur, 1);
+            s.el.setAttribute('transform', 'rotate(' + a.toFixed(2) + ')');
+        }
+    }
+
+    // 처음 들어올 때 : 궤도가 조금 작고 비스듬한 데서 살짝 돌며 제자리로
+    function introSet(g, e) {
+        g.el.setAttribute('opacity', e.toFixed(3));
+        g.el.setAttribute('transform', 'rotate(' + (-30 * (1 - e)).toFixed(2) + ') scale(' + (0.84 + 0.16 * e).toFixed(4) + ')');
+    }
+    function introAll(now) {
+        var t = (now - introT) / 1000, busy = false;
+        intros.forEach(function (g) {
+            if (g.done) return;
+            var p = clamp((t - g.delay) / 1.6, 0, 1);
+            if (p >= 1) { g.done = true; g.el.removeAttribute('opacity'); g.el.removeAttribute('transform'); return; }
+            busy = true;
+            introSet(g, 1 - Math.pow(1 - p, 3));
+        });
+        if (!busy) introT = -2;
+    }
+    intros.forEach(function (g) { introSet(g, 0); });
+    spinAll(T0);
+
+    // 회전이 멈춘 순간 커서 밑에 온 숫자는 '새로 올린 것'으로 치지 않아요 (혼자 계속 도는 것 방지)
+    function markStale() {
+        stale = null;
+        if (!lastPt) return;
+        var el = document.elementFromPoint(lastPt.x, lastPt.y);
+        var hit = el && el.closest ? el.closest('.dl-oi') : null;
+        if (hit && root.contains(hit)) { stale = hit; hov = itemOf(hit); hovPt = lastPt; }
+    }
+
+    // 고른 숫자가 가운데로 오도록 (가까운 쪽으로) 돌아요 — 도는 중에 바꿔도 끊기지 않고 이어서
+    function setTarget(i) {
+        var o = mod(i - activeIndex(), COUNT);
+        if (o > COUNT / 2) o -= COUNT;             // 가까운 쪽으로
+        if (!o) return;
+        target += o;
+        if (!G.ready) { pos = goal = target; vel = 0; return; }
+        moving = true;
+        kick();
+    }
+
+    function intro() {                             // 처음 들어올 때 살짝 돌며 자리 잡기
+        pos = goal = target - 1; vel = 0; calm = 0.75; moving = true;
+        kick();
+    }
+
+
+    /* ---------- 사이트 전체에 반짝이는 별 (궤도 바깥) ---------- */
+    var sky = (function () {
+        var host = null, list = [];
+        var lastRect = null;
+        var DRIFT = ['dls-a', 'dls-b', 'dls-c', 'dls-d'];
+        function ensure() {
+            var old = document.getElementById('dawn-links-sky');
+            if (old && old !== host) old.parentNode.removeChild(old);
+            if (host && host.isConnected) return;
+            host = document.createElement('div');
+            host.id = 'dawn-links-sky';
+            host.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(host);
+            host.addEventListener('animationiteration', function (e) {   // 한 번 반짝이고 나면 다른 자리로
+                var el = e.target, g = el && el.parentNode;
+                if (g && g.parentNode === host) place(g);
+            });
+        }
+        // 지금 보이는 숫자 · 이름 · 설명 글자 자리 (별이 글자 위에 겹치지 않게)
+        var boxes = [];
+        function collectBoxes() {
+            boxes = [];
+            if (!G.ready || infoOpen) return;
+            items.forEach(function (it) {
+                if (it.op < 0.3) return;
+                var els = [it.num, it.title];
+                if (parseFloat(it.desc.style.opacity || '0') > 0.05) els.push(it.desc);
+                els.forEach(function (el) {
+                    var b = el.getBoundingClientRect();
+                    if (b.width && b.height) boxes.push([b.left - 16, b.top - 14, b.right + 16, b.bottom + 14]);
+                });
+            });
+        }
+        // 궤도 안 · 글자 위만 피해서 자리 잡기 (숫자 사이 빈 곳에는 별이 떠요)
+        function blocked(x, y) {
+            var r = lastRect;
+            if (!r) return false;
+            if (x < r.left - 4 || x > r.left + G.W + (G.E || 0) + 4 || y < r.top - 4 || y > r.bottom + 4) return false;
+            if (infoOpen) return true;
+            var ox = r.left + G.cx, oy = r.top + G.cy;
+            var dx = x - ox, dy = y - oy;
+            if (dx * dx + dy * dy < (G.R + 18) * (G.R + 18)) return true;                 // 궤도 안
+            for (var k = 0; k < boxes.length; k++) {
+                var b = boxes[k];
+                if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return true;            // 글자 위
+            }
+            return false;
+        }
+        function place(g, keepBoxes) {
+            var vw = window.innerWidth, vh = window.innerHeight, x = 0, y = 0, tries = 0;
+            lastRect = root.getBoundingClientRect();
+            if (!keepBoxes) collectBoxes();
+            do { x = rnd(10, vw - 10); y = rnd(10, vh - 10); tries++; } while (tries < 40 && blocked(x, y));
+            g._x = x; g._y = y;
+            g.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+            g.style.display = tries >= 40 ? 'none' : '';
+        }
+        // 궤도가 움직이거나 스크롤하면 글자와 겹친 별만 다른 곳으로
+        function recheck() {
+            if (!host) return;
+            lastRect = root.getBoundingClientRect();
+            collectBoxes();
+            list.forEach(function (g) { if (g._x != null && blocked(g._x, g._y)) place(g, true); });
+        }
+        var bw = 0, bh = 0;
+        function build() {
+            if (!alive) return;
+            ensure();
+            while (host.firstChild) host.removeChild(host.firstChild);
+            list = [];
+            var vw = window.innerWidth, vh = window.innerHeight;
+            bw = vw; bh = vh;
+            collectBoxes();                         // 글자 자리는 한 번만 재요
+            var count = Math.round(clamp(vw * vh / 26000, 24, 70));
+            for (var k = 0; k < count; k++) {
+                var g = document.createElement('b');
+                var el = document.createElement('i');
+                var spark = k % 3 === 0;            // 3개 중 1개는 네 갈래로 반짝이는 별, 나머지는 작은 점
+                var sz = spark ? rnd(3.2, 7.5) : rnd(1, 2.3);
+                var dur = rnd(3, 6.5);
+                el.className = (spark ? 'dls-spark ' : 'dls-dust ') + DRIFT[Math.floor(Math.random() * 4)];
+                el.style.cssText = 'left:' + (-sz).toFixed(2) + 'px;top:' + (-sz).toFixed(2) + 'px;width:' + (sz * 2).toFixed(2) +
+                    'px;height:' + (sz * 2).toFixed(2) + 'px;animation-duration:' + dur.toFixed(2) + 's;animation-delay:' + (-rnd(0, dur)).toFixed(2) + 's';
+                g.style.opacity = (spark ? rnd(0.6, 1) : rnd(0.55, 0.95)).toFixed(2);
+                g.appendChild(el);
+                host.appendChild(g);
+                list.push(g);
+                place(g, true);
+            }
+        }
+        function reshuffle() { collectBoxes(); list.forEach(function (g) { place(g, true); }); }
+        // 화면 크기가 크게 바뀔 때만(가로 · 세로 돌리기 등) 새로 만들고, 나머지는 글자와 겹친 별만 옮겨요
+        // (휴대폰 주소창이 들어갔다 나왔다 할 때마다 별을 전부 새로 만들면 화면이 깜빡거려요)
+        function sync() {
+            var vw = window.innerWidth, vh = window.innerHeight;
+            if (!host || !host.isConnected || !list.length || Math.abs(vw - bw) > 40 || Math.abs(vh - bh) > Math.max(200, bh * 0.3)) build();
+            else recheck();
+        }
+        function remove() { if (host && host.parentNode) host.parentNode.removeChild(host); host = null; list = []; }
+        return { build: build, sync: sync, reshuffle: reshuffle, recheck: recheck, remove: remove };
+    })();
+
+    /* ---------- 배경음악 (BGM) ---------- */
+    var bgm = (function () {
+        var audio = q('.dl-bgm'), btn = q('.dl-bgm-btn');
+        var none = { remove: function () {} };
+        if (!audio || !btn) return none;
+
+        // 예전에 불러온 버튼이 남아 있으면 정리하고, 버튼은 화면 오른쪽 아래에 고정
+        var oldB = document.getElementById('dawn-links-bgm');
+        if (oldB && oldB !== btn && oldB.parentNode) oldB.parentNode.removeChild(oldB);
+        btn.id = 'dawn-links-bgm';
+        document.body.appendChild(btn);
+        function removeBtn() { if (btn.parentNode) btn.parentNode.removeChild(btn); }
+
+        var src = (audio.getAttribute('src') || '').trim();
+        if (!src) { btn.hidden = true; return { remove: removeBtn }; }   // 주소를 넣기 전에는 숨김
+
+        var KEY = 'dawnLinksBgm', VOL = 0.6, fadeRaf = 0, waiting = false;
+        var want = true;                                       // 처음엔 켜는 쪽으로 (껐던 사람은 꺼진 채로)
+        try { if (localStorage.getItem(KEY) === 'off') want = false; } catch (err) {}
+        audio.loop = true;
+        audio.volume = 0;
+
+        function setUI(on) {
+            btn.classList.toggle('is-on', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+        }
+        function fadeTo(v, ms, done) {                         // 소리가 부드럽게 커지고 작아져요
+            cancelAnimationFrame(fadeRaf);
+            var from = audio.volume, t0 = performance.now();
+            (function step(now) {
+                var p = Math.min(1, (now - t0) / ms);
+                audio.volume = Math.max(0, Math.min(1, from + (v - from) * p));
+                if (p < 1) fadeRaf = requestAnimationFrame(step); else if (done) done();
+            })(t0);
+        }
+        function play() {
+            setUI(true);
+            var pr;
+            try { pr = audio.play(); } catch (err) {}
+            if (pr && pr.then) {
+                pr.then(function () { fadeTo(VOL, 900); }, function () { setUI(false); waitForGesture(); });
+            } else {
+                fadeTo(VOL, 900);
+            }
+        }
+        function stop() {
+            setUI(false);
+            fadeTo(0, 450, function () { audio.pause(); });
+        }
+        // 브라우저가 자동 재생을 막으면 → 화면을 처음 누르는 순간 재생돼요
+        function onGesture(e) {
+            if (e.target && e.target.closest && e.target.closest('#dawn-links-bgm')) return;
+            removeGesture();
+            if (want) play();
+        }
+        function waitForGesture() {
+            if (waiting) return;
+            waiting = true;
+            document.addEventListener('pointerdown', onGesture, true);
+            document.addEventListener('keydown', onGesture, true);
+        }
+        function removeGesture() {
+            waiting = false;
+            document.removeEventListener('pointerdown', onGesture, true);
+            document.removeEventListener('keydown', onGesture, true);
+        }
+
+        btn.addEventListener('click', function () {
+            want = !btn.classList.contains('is-on');
+            try { localStorage.setItem(KEY, want ? 'on' : 'off'); } catch (err) {}
+            removeGesture();
+            if (want) play(); else stop();
+        });
+
+        setUI(false);
+        if (want) play();
+
+        return {
+            remove: function () {
+                removeGesture();
+                cancelAnimationFrame(fadeRaf);
+                try { audio.pause(); } catch (err) {}
+                removeBtn();
+            }
+        };
+    })();
+
+
+    /* ---------- BANNER 화면 : 교환 배너 · 내 배너 ---------- */
+    (function () {
+        var bp = panels.banner;
+        if (!bp) return;
+        function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function refit() { if (infoOpen) fitInfoHeight(); }
+
+        // 교환 배너 — 한 줄짜리 <a class="dl-bn"><img></a>를 액자에 넣어요
+        Array.prototype.forEach.call(bp.el.querySelectorAll('.dl-bn'), function (a) {
+            var img = a.querySelector('img');
+            var frame = document.createElement('span');
+            frame.className = 'dl-bn-img';
+            a.insertBefore(frame, a.firstChild);
+            if (img) frame.appendChild(img);
+            var href = (a.getAttribute('href') || '').trim();
+            if (!href || href === '#') { a.removeAttribute('href'); a.removeAttribute('target'); a.classList.add('is-nolink'); }
+            function empty() {
+                a.classList.add('is-empty');
+                if (img && img.parentNode) img.parentNode.removeChild(img);
+                refit();
+            }
+            if (!img || !(img.getAttribute('src') || '').trim()) empty();
+            else {
+                img.addEventListener('error', empty);
+                img.addEventListener('load', refit);
+                if (img.complete && !img.naturalWidth) empty();
+            }
+        });
+
+        // 내 배너 — 이미지 주소만 넣으면 퍼가기 코드가 저절로 만들어져요
+        var my = bp.el.querySelector('.dl-mybn');
+        var src = my ? (my.getAttribute('data-src') || '').trim() : '';
+        if (!src) { if (my) my.hidden = true; return; }
+        var link = (my.getAttribute('data-link') || '').trim() || location.href.split('#')[0];
+        var alt = (my.getAttribute('data-alt') || '').trim() || 'BANNER';
+        var html = '<a href="' + esc(link) + '" target="_blank"><img src="' + esc(src) + '" alt="' + esc(alt) + '"></a>';
+        var codeEl = my.querySelector('code');
+        codeEl.textContent = html;
+        var btn = my.querySelector('.dl-copy'), tm = 0;
+        function fallbackCopy() {
+            var ta = document.createElement('textarea');
+            ta.value = html;
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(ta);
+            return ok;
+        }
+        function done(ok) {
+            if (!ok) { try { window.getSelection().selectAllChildren(codeEl); } catch (err) {} }   // 복사가 막히면 코드를 선택해 둬요 (Ctrl+C)
+            btn.textContent = ok ? 'COPIED' : 'SELECTED';
+            btn.classList.add('is-done');
+            clearTimeout(tm);
+            tm = setTimeout(function () { btn.textContent = 'COPY'; btn.classList.remove('is-done'); }, 1600);
+        }
+        btn.addEventListener('click', function () {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(html).then(function () { done(true); }, function () { done(fallbackCopy()); });
+                    return;
+                }
+            } catch (err) {}
+            done(fallbackCopy());
+        });
+    })();
+
+
+    /* ---------- 마우스 · 터치 · 키보드 ---------- */
+    function itemOf(el) {
+        var o = el && el.closest ? el.closest('.dl-oi') : null;
+        if (!o || !root.contains(o)) return null;
+        return items[+o.getAttribute('data-i')] || null;
+    }
+
+    // 마우스가 실제로 움직였을 때만 판단해요 (숫자가 돌다가 커서 밑으로 지나가는 건 무시)
+    root.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        lastPt = { x: e.clientX, y: e.clientY };
+        if (infoOpen || !G.ready) return;
+        if (hovPt && Math.abs(e.clientX - hovPt.x) + Math.abs(e.clientY - hovPt.y) < 4) return;   // 손떨림 무시
+        hovPt = lastPt;
+        var it = itemOf(e.target);
+        if (it === hov) return;
+        if (hov && stale === hov.el) stale = null;
+        hov = it;
+        clearTimeout(dwell);
+        if (!it) return;
+        // 숫자 위에 잠깐(0.14초) 머물면 그 숫자가 가운데로 와요
+        dwell = setTimeout(function () {
+            if (hov !== it || infoOpen) return;
+            if (stale === it.el || it.i === activeIndex() || it.op < 0.4) return;
+            setTarget(it.i);
+        }, 140);
+    });
+    root.addEventListener('pointerleave', function () { lastPt = hovPt = hov = stale = null; clearTimeout(dwell); });
+
+    items.forEach(function (it) {
+        // 누르기 — 가운데 숫자는 열고, 옆 숫자는 가운데로 데려와요
+        it.el.addEventListener('click', function (e) {
+            if (infoOpen) { e.preventDefault(); return; }
+            if (it.i !== activeIndex()) {
+                e.preventDefault();
+                setTarget(it.i);
+                return;
+            }
+            if (it.i === INFO || it.i === BANNER) {
+                e.preventDefault();
+                openPanel(it.i === INFO ? 'info' : 'banner', true);
+            }
+        });
+        // 키보드 Tab으로 오면 그 숫자가 가운데로
+        it.el.addEventListener('focus', function () {
+            var kb = false;
+            try { kb = it.el.matches(':focus-visible'); } catch (err) {}
+            if (kb) setTarget(it.i);
+        });
+    });
+
+    root.addEventListener('keydown', function (e) {
+        if (infoOpen) {
+            if (e.key === 'Escape') { e.preventDefault(); closePanel(false); }
+            return;
+        }
+        var dir = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+        if (!dir) return;
+        e.preventDefault();
+        target += dir; moving = true; kick();
+        try { items[activeIndex()].el.focus({ preventScroll: true }); } catch (err) {}
+    });
+
+
+    /* ---------- 손가락으로 밀어서 돌리기 (휴대폰 · 태블릿) ---------- */
+    // 단독 페이지 : 위아래(또는 옆)로 밀면 궤도가 손가락을 따라 돌고, 놓으면 가까운 숫자에서 부드럽게 멈춰요
+    // 사이트 칸 안 : 위아래로 밀면 원래처럼 페이지가 스크롤되고, 옆으로 밀 때만 돌아요
+    var drag = null, dragEnd = 0;
+    function dragStep() { return clamp((G.R + G.gapA) * rad(G.S), 70, 240); }   // 숫자 한 칸 = 손가락 이동 거리(px)
+
+    stage.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' || !e.isPrimary || infoOpen || !G.ready) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, axis: '', p0: 0, d: 0, v: 0, t: 0, step: dragStep() };
+    });
+    stage.addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.axis) {
+            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;               // 살짝 움직인 건 그냥 '누르기'
+            drag.axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
+            if (drag.axis === 'y' && !standalone) { drag = null; return; }  // 사이트 칸 안에서 위아래는 페이지 스크롤
+            drag.x = e.clientX; drag.y = e.clientY; dx = dy = 0;
+            drag.p0 = pos; drag.t = e.timeStamp;
+            moving = false; vel = 0; calm = 1;
+            clearTimeout(dwell);
+            try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        var d = drag.axis === 'y' ? dy : dx;
+        var dt = e.timeStamp - drag.t;
+        if (dt > 0) drag.v = lerp(drag.v, (d - drag.d) / dt, 0.5);          // 손가락 속도 (px/ms)
+        drag.d = d; drag.t = e.timeStamp;
+        pos = goal = drag.p0 - d / drag.step;                               // 손가락을 그대로 따라 돌아요
+        target = Math.round(pos);
+        dirty = true;
+        kick();
+    });
+    function endDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var dd = drag;
+        drag = null;
+        if (!dd.axis) return;                                               // 그냥 누른 거면 원래대로 (가운데로 · 열기)
+        dragEnd = performance.now();
+        var v = e.type === 'pointerup' && e.timeStamp - dd.t < 90 ? -dd.v * 1000 / dd.step : 0;   // 놓는 순간 속도 (칸/초)
+        v = clamp(v, -9, 9);
+        var base = Math.round(pos);
+        target = clamp(Math.round(pos + v * 0.18), base - 2, base + 2);    // 휙 밀면 한두 칸 더 가요
+        goal = target;
+        vel = v;
+        moving = true;
+        kick();
+    }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    // 밀고 난 직후에는 '누르기'로 치지 않아요
+    root.addEventListener('click', function (e) {
+        if (performance.now() - dragEnd < 400) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+
+    // 단독 페이지에서는 마우스 휠 · 트랙패드로도 한 칸씩 돌아요
+    var wAcc = 0, wLock = false, wLast = 0, wStep = 0;
+    function onWheel(e) {
+        if (infoOpen || !G.ready || e.ctrlKey) return;
+        e.preventDefault();
+        var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (e.deltaMode === 1) d *= 33; else if (e.deltaMode === 2) d *= 400;
+        var now = performance.now();
+        if (now - wLast > 300) wAcc = 0;
+        if (wLock && (now - wLast > 180 || now - wStep > 700)) wLock = false;   // 트랙패드 관성은 한 칸으로
+        wLast = now;
+        if (wLock) return;
+        wAcc += d;
+        if (Math.abs(wAcc) < 40) return;
+        target += wAcc > 0 ? 1 : -1;
+        wAcc = 0; wLock = true; wStep = now;
+        moving = true; kick();
+    }
+    if (standalone) stage.addEventListener('wheel', onWheel, { passive: false });
+
+
+    /* ---------- INFO 열기 / 닫기 ---------- */
+    function setInert(el, on) {
+        try { el.inert = on; } catch (err) {}
+        if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+    }
+
+    function fitInfoHeight() {
+        if (autoH) root.style.height = (infoOpen ? Math.max(baseH, infoContentH()) : baseH) + 'px';
+    }
+
+    function openPanel(name, push) {
+        var p = panels[name];
+        if (infoOpen || !p) return;
+        infoOpen = true;
+        cur = p;
+        p.el.scrollTop = 0;
+        p.el.classList.add('is-open');
+        root.classList.add('dl-open');
+        setInert(p.el, false);
+        setInert(stage, true);
+        if (name === 'info') fitTags();
+        fitInfoHeight();
+        sky.reshuffle();
+        if (autoH && root.getBoundingClientRect().top < 0) {
+            try { root.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (err) {}
+        }
+        if (push && standalone) {
+            try { history.pushState({ dawnPanel: name }, '', '#' + name); pushed = true; } catch (err) {}
+        }
+        setTimeout(function () { try { p.close.focus({ preventScroll: true }); } catch (err) {} }, 60);
+    }
+
+    function closePanel(viaHistory) {
+        if (!infoOpen) return;
+        if (!viaHistory && pushed) {
+            pushed = false;
+            try {
+                history.back();                     // 휴대폰 '뒤로 가기'와 똑같이 닫혀요
+                setTimeout(function () { if (infoOpen) closePanel(true); }, 400);
+                return;
+            } catch (err) {}
+        }
+        var p = cur, back = p && p.name === 'banner' ? BANNER : INFO;
+        infoOpen = false;
+        pushed = false;
+        if (p) { p.el.classList.remove('is-open'); setInert(p.el, true); }
+        root.classList.remove('dl-open');
+        setInert(stage, false);
+        fitInfoHeight();
+        cur = null;
+        sky.reshuffle();
+        kick();                                     // 쉬고 있던 궤도 다시 돌기
+        if (standalone && panels[location.hash.slice(1)]) {
+            try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+        }
+        try { items[back].el.focus({ preventScroll: true }); } catch (err) {}
+    }
+
+    Array.prototype.forEach.call(root.querySelectorAll('[data-close]'), function (b) {
+        b.addEventListener('click', function () { closePanel(false); });
+    });
+    var details = q('.dl-fold details');
+    if (details) details.addEventListener('toggle', function () { if (infoOpen) fitInfoHeight(); });
+
+    function onPop() {
+        var h = location.hash.slice(1);
+        if (panels[h]) { if (!infoOpen) openPanel(h, false); }
+        else closePanel(true);
+    }
+
+
+    /* ---------- 크기가 바뀌면 다시 자리 잡기 ---------- */
+    var lraf = 0, lastW = -1, lastVH = -1, sraf = 0;
+    function relayout() {
+        if (!alive) return;
+        if (!root.isConnected) { destroy(); return; }
+        if (!booted || lraf) return;               // 처음 켜질 때는 boot()가 한 번에 자리 잡아요
+        lraf = requestAnimationFrame(function () { lraf = 0; layout(); });
+    }
+    // 칸 너비나 화면 높이가 바뀔 때만 (INFO를 펼쳐 높이가 바뀌는 건 무시)
+    // 사이트 칸 안에 넣었을 때 휴대폰 주소창 때문에 높이만 살짝 바뀌는 것도 무시해요
+    function onResize() {
+        var w = root.clientWidth, vh = window.innerHeight;
+        if (autoH && w === lastW && Math.abs(vh - lastVH) < 150) return;
+        relayout();
+    }
+    function onScroll(e) {                         // 페이지를 스크롤하면 글자와 겹친 별만 옮겨요 (INFO 안쪽 스크롤은 무시)
+        if (sraf || !alive || !booted) return;
+        var t = e && e.target;
+        if (t && t.nodeType === 1 && root.contains(t)) return;
+        sraf = requestAnimationFrame(function () { sraf = 0; sky.recheck(); });
+    }
+    var ro = window.ResizeObserver ? new ResizeObserver(onResize) : null;
+    if (ro) ro.observe(root);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    if (standalone) window.addEventListener('popstate', onPop);
+    if (document.fonts) {
+        if (document.fonts.ready) document.fonts.ready.then(relayout);
+        if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', relayout);
+    }
+
+    function destroy() {
+        if (!alive) return;
+        alive = false;
+        clearTimeout(dwell);
+        clearTimeout(bootTimer);
+        if (raf) cancelAnimationFrame(raf);
+        if (lraf) cancelAnimationFrame(lraf);
+        if (sraf) cancelAnimationFrame(sraf);
+        raf = lraf = sraf = 0;
+        if (ro) ro.disconnect();
+        window.removeEventListener('resize', onResize);
+        window.removeEventListener('scroll', onScroll, { capture: true });
+        window.removeEventListener('popstate', onPop);
+        if (document.fonts && document.fonts.removeEventListener) document.fonts.removeEventListener('loadingdone', relayout);
+        sky.remove();
+        bgm.remove();
+        if (window.__dawnLinks === api) window.__dawnLinks = null;
+    }
+    var api = { destroy: destroy };
+    window.__dawnLinks = api;
+
+    /* ---------- 시작 ---------- */
+    var startPanel = standalone ? location.hash.slice(1) : '';
+    if (panels[startPanel]) {
+        pushed = !!(history.state && history.state.dawnPanel);
+        introPending = false;
+        openPanel(startPanel, false);
+    }
+    layout();                                      // 보이지 않는 채로 먼저 크기만 재 두고
+
+    // 첫 화면 글꼴이 다 오고 + 화면 크기가 더 이상 안 바뀔 때 한 번만 자리 잡고 나타나요
+    // (글꼴이 늦게 오면 1.5초까지만 기다려요)
+    function boot() {
+        if (booted || !alive) return;
+        booted = true;
+        clearTimeout(bootTimer);
+        layout();
+    }
+    function whenStable(cb) {                      // 두 프레임 연속 크기가 같으면 '자리 잡음'
+        var w = -1, h = -1, same = 0;
+        (function check() {
+            if (!alive || booted) return;
+            var cw = root.clientWidth, ch = window.innerHeight;
+            if (cw >= 60 && cw === w && ch === h) { if (++same >= 2) { cb(); return; } }
+            else same = 0;
+            w = cw; h = ch;
+            requestAnimationFrame(check);
+        })();
+    }
+    var bootTimer = setTimeout(boot, 1500);
+    var fontsWait = null;
+    try {
+        if (document.fonts && document.fonts.load && window.Promise) {
+            fontsWait = Promise.all([
+                document.fonts.load('700 40px "Dawn Mono"', '01234'),
+                document.fonts.load('700 20px "Freesentation"', 'INFO'),
+                document.fonts.load('400 20px "Freesentation"', '가나다')
+            ]);
+        }
+    } catch (err) {}
+    if (fontsWait) fontsWait.then(function () { whenStable(boot); }, function () { whenStable(boot); });
+    else whenStable(boot);
+})();
+</script>
+</body>
+</html>
